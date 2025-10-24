@@ -1,0 +1,268 @@
+{
+    "env": "hr_talent_management",
+    "model_provider": "fireworks",
+    "model": "qwen3-coder-480b-a35b-instruct",
+    "num_trials": 3,
+    "temperature": 1,
+    "interface_num": 1,
+    "task": {
+        "user_id": "32",
+        "instruction":"You are Justin Sloan, an HR Director. Update the active job posting by changing the job title from 'Compliance Officer' with employment type 'Intern' to 'Compliance Executive' and update the job description to 'Job description for Compliance Executive position in Legal', aligning with the revised role scope and organizational structure.",
+        "actions": [
+            {
+            "name": "discover_reference_entities",
+            "arguments": {
+                "entity_type": "users",
+                "filters": {
+                "first_name": "Justin",
+                "last_name": "Sloan"
+                }
+            },
+            "output": {
+                "count": 1,
+                "entities": [
+                {
+                    "created_at": "2021-09-01T05:33:37",
+                    "email": "justin.sloan666@hr.company.com",
+                    "employee_id": null,
+                    "employment_status": "active",
+                    "first_name": "Justin",
+                    "last_name": "Sloan",
+                    "phone_number": "+12263291436",
+                    "role": "hr_director",
+                    "updated_at": "2023-07-08T21:25:25",
+                    "user_id": "32"
+                }
+                ],
+                "entity_type": "users",
+                "filters_applied": {
+                "first_name": "Justin",
+                "last_name": "Sloan"
+                },
+                "success": true
+            }
+            },
+            {
+            "name": "discover_job_entities",
+            "arguments": {
+                "entity_type": "job_requisitions",
+                "filters": {
+                "job_title": "Compliance Officer",
+                "employment_type": "intern"
+                }
+            },
+            "output": {
+                "count": 1,
+                "entities": [
+                {
+                    "budgeted_salary_max": 93363.25,
+                    "budgeted_salary_min": 70022.44,
+                    "created_at": "2020-09-08T04:27:56",
+                    "created_by": "34",
+                    "department_id": "7",
+                    "dept_head_approval_date": "2025-03-09",
+                    "dept_head_approver": "54",
+                    "employment_type": "intern",
+                    "finance_manager_approval_date": "2021-12-21",
+                    "finance_manager_approver": "43",
+                    "grade": "L2",
+                    "hiring_manager_id": "24",
+                    "hr_manager_approval_date": "2021-06-17",
+                    "hr_manager_approver": "24",
+                    "job_description": "Job description for Compliance Officer position in Legal",
+                    "job_title": "Compliance Officer",
+                    "location_id": "9",
+                    "remote_indicator": "hybrid",
+                    "requisition_id": "12",
+                    "shift_type": "rotating",
+                    "status": "approved",
+                    "updated_at": "2023-04-12T15:02:43"
+                }
+                ],
+                "entity_type": "job_requisitions",
+                "filters_applied": {
+                "employment_type": "intern",
+                "job_title": "Compliance Officer"
+                },
+                "success": true
+            }
+            },
+            {
+            "name": "discover_job_entities",
+            "arguments": {
+                "entity_type": "job_postings",
+                "filters": {
+                "requisition_id": "12"
+                }
+            },
+            "output": {
+                "count": 1,
+                "entities": [
+                {
+                    "created_at": "2022-08-25T17:26:44",
+                    "portal_type": "external",
+                    "posted_date": "2024-07-12",
+                    "posting_id": "2",
+                    "requisition_id": "12",
+                    "status": "active"
+                }
+                ],
+                "entity_type": "job_postings",
+                "filters_applied": {
+                "requisition_id": "12"
+                },
+                "success": true
+            }
+            },
+            {
+            "name": "manage_job_operations",
+            "arguments": {
+                "job_description": "Job description for Compliance Executive position in Legal",
+                "job_title": "Compliance Executive",
+                "operation_type": "update_posting",
+                "posting_id": "2",
+                "requisition_id": "12",
+                "user_id": "32"
+            },
+            "output": {
+                "message": "Job posting 2 updated successfully",
+                "posting_id": "2",
+                "success": true
+            }
+            },
+            {
+            "name": "create_audit_entry",
+            "arguments": {
+                "action": "update",
+                "field_name": "job_tittle",
+                "new_value": "Compliance Executive",
+                "old_value": "Compliance Officer",
+                "reference_id": "2",
+                "reference_type": "job_posting",
+                "user_id": "32"
+            },
+            "output": {
+                "audit_id": "45",
+                "audit_log": {
+                "action": "update",
+                "audit_id": "45",
+                "created_at": "2025-10-10T12:00:00",
+                "field_name": "job_tittle",
+                "new_value": "Compliance Executive",
+                "old_value": "Compliance Officer",
+                "reference_id": "2",
+                "reference_type": "job_posting",
+                "user_id": "32"
+                },
+                "message": "Audit entry 45 created successfully",
+                "success": true
+            }
+            },
+            {
+            "name": "create_audit_entry",
+            "arguments": {
+                "action": "create",
+                "field_name": "job_description",
+                "new_value": "Job description for Compliance Executive position in Legal",
+                "old_value": "Job description for Compliance Officer position in Legal",
+                "reference_id": "32",
+                "reference_type": "job_posting",
+                "user_id": "2"
+            },
+            "output": {
+                "audit_id": "46",
+                "audit_log": {
+                "action": "create",
+                "audit_id": "46",
+                "created_at": "2025-10-10T12:00:00",
+                "field_name": "job_description",
+                "new_value": "Job description for Compliance Executive position in Legal",
+                "old_value": "Job description for Compliance Officer position in Legal",
+                "reference_id": "32",
+                "reference_type": "job_posting",
+                "user_id": "2"
+                },
+                "message": "Audit entry 46 created successfully",
+                "success": true
+            }
+            }
+        ],
+        "outputs":[],
+        "edges": [
+            {
+            "from": "instruction",
+            "to": "discover_reference_entities",
+            "connection": {
+                "output": "entity_type, first_name, last_name",
+                "input": "entity_type, filters.first_name, filters.last_name"
+            }
+            },
+            {
+            "from": "instruction",
+            "to": "discover_job_entities",
+            "connection": {
+                "output": "entity_type, job_title, employment_type",
+                "input": "entity_type, filters.job_title, filters.employment_type"
+            }
+            },
+            {
+            "from": "discover_job_entities",
+            "to": "discover_job_entities",
+            "connection": {
+                "output": "entities[0].requisition_id",
+                "input": "filters.requisition_id"
+            }
+            },
+            {
+            "from": "instruction",
+            "to": "manage_job_operations",
+            "connection": {
+                "output": "operation_type, job_title, job_description",
+                "input": "operation_type, job_title, job_description"
+            }
+            },
+            {
+            "from": "discover_job_entities",
+            "to": "manage_job_operations",
+            "connection": {
+                "output": "entities[0].requisition_id, entities[0].posting_id",
+                "input": "requisition_id, posting_id"
+            }
+            },
+            {
+            "from": "discover_reference_entities",
+            "to": "manage_job_operations",
+            "connection": {
+                "output": "entities[0].user_id",
+                "input": "user_id"
+            }
+            },
+            {
+            "from": "instruction",
+            "to": "create_audit_entry",
+            "connection": {
+                "output": "action, reference_type, field_name, new_value, old_value",
+                "input": "action, reference_type, field_name, new_value, old_value"
+            }
+            },
+            {
+            "from": "discover_job_entities",
+            "to": "create_audit_entry",
+            "connection": {
+                "output": "entities[0].posting_id",
+                "input": "reference_id"
+            }
+            },
+            {
+            "from": "discover_reference_entities",
+            "to": "create_audit_entry",
+            "connection": {
+                "output": "entities[0].user_id",
+                "input": "user_id"
+            }
+            }
+        ],
+        "num_edges":9
+
+    }
+}
